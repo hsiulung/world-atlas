@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冥王的契約渡鴉 世界地圖｜森千琉世界地圖站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/atlas.css">
+<style>:root { --accent: #3d4a57; --accent-soft: #e3e9ee; }</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="index.html">森千琉・世界地圖<small>WORLD ATLAS — PHASE 8</small></a>
+  <nav>
+        <a href="index.html">總覽</a>
+        <a href="requiem.html">獻給人偶的安魂曲</a>
+        <a href="bluemoon.html">藍月傳說</a>
+        <a href="nandu.html">南都冒險譚</a>
+        <a href="cantis.html">坎提西諾爾</a>
+        <a href="hades.html" aria-current="page">冥王的契約渡鴉</a>
+  </nav>
+  <button class="theme-btn" id="theme-btn" type="button">日／夜</button>
+</div></header>
+
+<main class="wrap">
+  <div class="series-head">
+    <div class="kicker">HADES' CONTRACT RAVEN — 亞瑟里亞與安農</div>
+    <h1>冥王的契約渡鴉｜世界地圖與主角旅行路線</h1>
+    <p>格溫的北上與渡靈之旅：自埃爾登堡啟程北上幽雪谷，穿越冬燼之門下潛安農冥界，抵達四方堡與重生之釜。</p>
+    <p style="margin-top:10px"><span class="chip">路線完整（雙圖跨界）</span></p>
+  </div>
+  <div id="map-root"></div>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  本站為《森千琉官網》Phase 8 世界地圖第一版（2D 靜態版），地圖底圖與地點資料來源自主站 atlas；路線敘事沿用 Drive「03-互動展覽館與地圖」3D 互動地圖成品。3D 化列為後置評估項。授權與出處見 repo 內 CREDITS.md。
+</div></footer>
+
+<script>window.MAP_PAGE = {"stages": [{"id": "mortal", "title": "現世・亞瑟里亞大陸", "sub": "底圖：現世的相對地理位置（主站 atlas 世界圖）・錨點依底圖地名標籤定位", "base": {"src": "https://hsiulung.github.io/atlas/assets/maps/world/world-hades-mortal.jpg", "w": 1280, "h": 714}, "markers": [{"id": "elden", "name": "埃爾登堡", "x": 618, "y": 608, "region": "邊境鎮・南境起點", "vol": "Ch.01", "note": "格溫接外賣奔波的邊境鎮，冒險者公會、孤兒院與地下廢棄神殿所在，契約簽訂之地。"}, {"id": "swamp", "name": "毒蜥沼澤", "x": 438, "y": 368, "region": "現世西・高危冒險區", "vol": "Ch.1.2–3", "note": "歸巢巨蜥之沼與悲鳴峽谷，卡爾遇難處。"}, {"id": "emerald", "name": "翡翠森林・生命之晶", "x": 618, "y": 298, "region": "北部聖域", "vol": "Ch.5–6", "note": "生命主神勒烏的領域，被巨型藤蔓牆包圍的生命之晶聖域。"}, {"id": "academy", "name": "亞瑟里亞魔導學院", "x": 812, "y": 338, "region": "森林鄰側", "vol": "Ch.4", "note": "艾爾文院長執掌的魔導學院。"}, {"id": "snow", "name": "幽雪谷・舊噴泉裂縫", "x": 640, "y": 148, "region": "生界極北邊境", "vol": "Ch.7", "note": "終年冰雪、濃霧瀰漫的臨界點，舊噴泉為通往冥界的裂縫——穿越冬燼之門請見下方冥界圖的同名標記。"}, {"id": "obsidian", "name": "黑曜石山脈", "x": 762, "y": 605, "region": "東南山脊", "vol": "", "note": "橫亙亞瑟里亞與北境凍土的內陸分隔脈。"}], "routes": [{"id": "rh_up", "name": "現世北上路線", "vol": "Ch.01–07", "color": "#34d399", "nodes": ["elden", "swamp", "emerald", "academy", "snow"]}]}, {"id": "annwn", "title": "冥界・安農", "sub": "底圖：冥界（安農）（主站 atlas 世界圖）・冬燼之門與現世幽雪谷裂縫相銜（跨圖節點）", "base": {"src": "https://hsiulung.github.io/atlas/assets/maps/world/world-hades-annwn.jpg", "w": 1280, "h": 714}, "markers": [{"id": "gate", "name": "冬燼之門", "x": 640, "y": 92, "region": "冥界入口", "vol": "Ch.8", "note": "銜接幽雪谷之生死界門，橫亙幽雪谷盡頭的冰雪灰燼巨門，唯渡鴉引領通行。"}, {"id": "caersidi", "name": "囚詩者之城", "x": 640, "y": 252, "region": "中層海域", "vol": "Ch.8", "note": "亡者之海上的囚詩堡（Caer Sidi），創世詩人塔里辛贈予格溫黑水晶戒之地。"}, {"id": "woods", "name": "枯萎灰林", "x": 240, "y": 420, "region": "深層西", "vol": "Ch.8.2–8.3", "note": "結著禁忌灰果的悔恨心魔試煉林。"}, {"id": "tower", "name": "灰之塔", "x": 968, "y": 332, "region": "深層東", "vol": "Ch.8.4", "note": "漆黑水鏡映照心底最深恐懼，直面自我暗影、格溫展開渡鴉羽翼的轉折點。"}, {"id": "caer", "name": "四角堡壘・更生釜", "x": 640, "y": 505, "region": "最深核心", "vol": "Ch.10", "note": "安農最深核心的四方堡（Caer Pedryvan）與九位冥界女神調和的重生之釜。"}], "routes": [{"id": "rh_portal", "name": "冬燼之門垂直下潛冥界", "vol": "Ch.8", "color": "#b98a1d", "nodes": ["gate", "caersidi"]}, {"id": "rh_down", "name": "安農深淵渡靈歸途", "vol": "Ch.08–10", "color": "#a78bfa", "nodes": ["caersidi", "tower", "caer"]}]}]};</script>
+<script src="assets/js/map.js"></script>
+</body>
+</html>

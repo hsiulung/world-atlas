@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南都冒險譚 世界地圖｜森千琉世界地圖站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/atlas.css">
+<style>:root { --accent: #2f5d5a; --accent-soft: #e0ebe6; }</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="index.html">森千琉・世界地圖<small>WORLD ATLAS — PHASE 8</small></a>
+  <nav>
+        <a href="index.html">總覽</a>
+        <a href="requiem.html">獻給人偶的安魂曲</a>
+        <a href="bluemoon.html">藍月傳說</a>
+        <a href="nandu.html" aria-current="page">南都冒險譚</a>
+        <a href="cantis.html">坎提西諾爾</a>
+        <a href="hades.html">冥王的契約渡鴉</a>
+  </nav>
+  <button class="theme-btn" id="theme-btn" type="button">日／夜</button>
+</div></header>
+
+<main class="wrap">
+  <div class="series-head">
+    <div class="kicker">NANDU ADVENTURE — 五都聯邦</div>
+    <h1>南都冒險譚｜世界地圖與主角旅行路線</h1>
+    <p>克洛托、曼德爾與伊文潔琳的冒險者之路：五都聯邦大道、安息之森與迷霧林遠征、南疆沙漠防線。</p>
+    <p style="margin-top:10px"><span class="chip">路線完整</span></p>
+  </div>
+  <div id="map-root"></div>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  本站為《森千琉官網》Phase 8 世界地圖第一版（2D 靜態版），地圖底圖與地點資料來源自主站 atlas；路線敘事沿用 Drive「03-互動展覽館與地圖」3D 互動地圖成品。3D 化列為後置評估項。授權與出處見 repo 內 CREDITS.md。
+</div></footer>
+
+<script>window.MAP_PAGE = {"stages": [{"id": "federation", "title": "五都聯邦全境", "sub": "底圖：聯邦南都與周邊地理設定（主站 atlas 世界圖）・五都路線沿左側聯邦組成小圖標定，其餘節點依圖中地區標籤定位", "base": {"src": "https://hsiulung.github.io/atlas/assets/maps/world/world-nandu.jpg", "w": 1280, "h": 714}, "markers": [{"id": "north", "name": "北都", "x": 240, "y": 306, "region": "聯邦最北端", "vol": "", "note": "冰原弓箭手與冰系魔導器重鎮，極北嚴寒之地。"}, {"id": "central", "name": "中央城", "x": 240, "y": 372, "region": "聯邦中樞", "vol": "", "note": "居於五都正中央的聯邦行政心臟，騎士王統治。"}, {"id": "west", "name": "西都", "x": 107, "y": 362, "region": "西部沙漠荒原", "vol": "", "note": "乾燥沙漠之都，以史萊姆料理聞名。"}, {"id": "east", "name": "東都", "x": 373, "y": 362, "region": "東境寒冬高地", "vol": "", "note": "符文共戰石像鬼峽谷之地。"}, {"id": "south", "name": "南都", "x": 240, "y": 450, "region": "聯邦核心都城", "vol": "Vol.01／05", "note": "以鋼鐵城堡、五星神兵苑學園、曼德爾藥草別墅與艾森豪公會大街聞名的故事主舞台。"}, {"id": "blackstreet", "name": "地下黑街", "x": 885, "y": 212, "region": "地底結界城區", "vol": "Vol.02", "note": "隔著高階幻術與結界的地下暗巷世界，涵蓋雙頭蛇藥鋪、魔導街與萊茵斯莊園。"}, {"id": "frontier", "name": "南疆防線", "x": 885, "y": 306, "region": "正南方沙漠邊牆", "vol": "Vol.03–04", "note": "瑟爾芬守護的南疆護衛戰場，七大災禍戰場。"}, {"id": "rest", "name": "安息之森", "x": 1180, "y": 402, "region": "南都北方近郊雪林", "vol": "Vol.03–04", "note": "伊文潔琳長大的東北安息之森，精靈故鄉、瑟爾芬舊居。"}, {"id": "mist", "name": "迷霧森林", "x": 965, "y": 468, "region": "南都東北方近郊", "vol": "Vol.03–04", "note": "冒險者公會常探險的迷霧林與洛貝爾湖神殿，史萊姆森林。"}], "routes": [{"id": "rn1", "name": "五都聯邦大道", "vol": "聯邦線", "color": "#e09f3e", "nodes": ["north", "central", "west", "central", "east", "central", "south"]}, {"id": "rn2", "name": "南都 ➔ 北方安息之森 ➔ 東北迷霧／史萊姆森林", "vol": "Vol.03–04", "color": "#38bdf8", "nodes": ["south", "rest", "mist"]}, {"id": "rn3", "name": "南都南門 ➔ 南疆沙漠防線", "vol": "Vol.03–04", "color": "#f59e0b", "nodes": ["south", "frontier"]}]}]};</script>
+<script src="assets/js/map.js"></script>
+</body>
+</html>

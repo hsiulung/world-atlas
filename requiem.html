@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>獻給人偶的安魂曲 世界地圖｜森千琉世界地圖站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/atlas.css">
+<style>:root { --accent: #6b3b4e; --accent-soft: #f3e6e2; }</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="index.html">森千琉・世界地圖<small>WORLD ATLAS — PHASE 8</small></a>
+  <nav>
+        <a href="index.html">總覽</a>
+        <a href="requiem.html" aria-current="page">獻給人偶的安魂曲</a>
+        <a href="bluemoon.html">藍月傳說</a>
+        <a href="nandu.html">南都冒險譚</a>
+        <a href="cantis.html">坎提西諾爾</a>
+        <a href="hades.html">冥王的契約渡鴉</a>
+  </nav>
+  <button class="theme-btn" id="theme-btn" type="button">日／夜</button>
+</div></header>
+
+<main class="wrap">
+  <div class="series-head">
+    <div class="kicker">REQUIEM FOR A DOLL — 諾泰夏帝國</div>
+    <h1>獻給人偶的安魂曲｜世界地圖與主角旅行路線</h1>
+    <p>人偶師芙妮塔的帝國行旅：自德曼學院啟程、戴爾城實習，終至重返舊帝都巴基斯塔；外篇《最後的聖者》再啟跨海行旅。</p>
+    <p style="margin-top:10px"><span class="chip">路線完整（示範系列）</span></p>
+  </div>
+  <div id="map-root"></div>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  本站為《森千琉官網》Phase 8 世界地圖第一版（2D 靜態版），地圖底圖與地點資料來源自主站 atlas；路線敘事沿用 Drive「03-互動展覽館與地圖」3D 互動地圖成品。3D 化列為後置評估項。授權與出處見 repo 內 CREDITS.md。
+</div></footer>
+
+<script>window.MAP_PAGE = {"stages": [{"id": "empire", "title": "諾泰夏帝國全境", "sub": "底圖：諾泰夏帝國全境總覽（主站 atlas 世界圖）・錨點依底圖地名標籤定位", "base": {"src": "assets/maps/world-requiem.svg", "w": 1600, "h": 1000}, "markers": [{"id": "deman", "name": "德曼學院", "x": 262, "y": 352, "region": "東南離島・三大學府之一", "vol": "Vol.01 啟程", "note": "人偶師協會學院體系，芙妮塔、伊羅、芙蕾雅與愛蓮娜的學府；羽毛胸章，一切物語的起點。"}, {"id": "dell", "name": "新都・戴爾城", "x": 536, "y": 352, "region": "現任首都・人偶師工房街", "vol": "Vol.01–02 實習", "note": "芙妮塔實習啟程之地：人偶師協會、石板長街、伊羅工房與德曼學院配置（詳見主站詳細圖）。"}, {"id": "bagista", "name": "舊帝都・巴基斯塔", "x": 890, "y": 240, "region": "湖畔白銀廢都", "vol": "Vol.03–04 重返", "note": "十年前封鎖於永恆結界中的舊皇都，包含湖畔皇宮、白銀紀念長廊與人偶村。"}, {"id": "bezel", "name": "貝澤爾平原", "x": 1272, "y": 356, "region": "東方內陸・魔導尖塔", "vol": "Vol.05–06", "note": "擁有貝澤爾魔導尖塔與妖精森林的東方內陸重鎮。"}, {"id": "riyue", "name": "港都梨約", "x": 975, "y": 598, "region": "南方海港", "vol": "Vol.05–06", "note": "擁有祈禱之樹的港都梨約、商船要衝，千年前先聖登陸之地。"}, {"id": "east", "name": "東方域外邊境", "x": 1420, "y": 550, "region": "帝國東側域外", "vol": "", "note": "茉莉送行之終站，帝國東側的域外海岸。"}, {"id": "fairy", "name": "妖精森林", "x": 1178, "y": 572, "region": "貝澤爾近郊", "vol": "", "note": "港都梨約與貝澤爾之間的妖精森林（詳見主站詳細圖）。"}], "routes": [{"id": "rr1", "name": "德曼啟程 ➔ 戴爾實習 ➔ 重返巴基斯塔", "vol": "Vol.01–04", "color": "#c084fc", "nodes": ["deman", "dell", "bagista", "bezel", "riyue"]}, {"id": "rr2", "name": "《最後的聖者》跨海行旅", "vol": "Vol.05–06", "color": "#e2b857", "nodes": ["dell", "bezel", "riyue", "east"]}]}]};</script>
+<script src="assets/js/map.js"></script>
+</body>
+</html>
