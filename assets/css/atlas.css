@@ -89,40 +89,97 @@ a { color: var(--accent); }
   font-family: var(--font-mono);
 }
 
-/* 地圖舞台 */
+/* 地圖舞台 + 右側旅程欄 */
+.wrap:has(> #map-root) { max-width: 1340px; }
 .map-block { margin-top: 30px; }
 .map-block > h2 { font-family: var(--font-serif); font-size: 1.3rem; margin: 0 0 4px; }
 .map-block > .sub { color: var(--ink-muted); font-size: .92rem; margin: 0 0 14px; }
+.map-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 352px;
+  gap: 18px; align-items: start;
+}
 .map-stage {
   position: relative; background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius-md);
   box-shadow: var(--paper-shadow); overflow: hidden; line-height: 0;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
 }
-.map-stage img.base { width: 100%; height: auto; display: block; }
+.map-stage.grabbing { cursor: grabbing; }
+.map-canvas { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+.map-canvas.anim { transition: transform .45s ease; }
+.map-stage img.base {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; pointer-events: none;
+}
 .map-stage svg.overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
-.route-line { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 9; opacity: .92; }
-.route-line.solid { stroke-dasharray: none; }
-.node { cursor: pointer; }
+.map-hint {
+  position: absolute; left: 10px; bottom: 10px; z-index: 3; pointer-events: none;
+  font-size: .72rem; line-height: 1.4; color: var(--ink-muted);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px;
+}
+.map-tools {
+  position: absolute; right: 10px; bottom: 10px; z-index: 3;
+  display: flex; gap: 6px; line-height: 1.4;
+}
+.map-tools button {
+  font: inherit; font-size: .85rem; cursor: pointer; min-width: 34px; height: 34px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent); color: var(--ink);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  box-shadow: var(--paper-shadow); padding: 0 8px;
+}
+.map-tools button:hover { background: var(--surface-hover); }
+
+/* 路線：深色描邊 (casing) + 彩色虛線，提高對比 */
+.route-casing {
+  fill: none; stroke: rgba(28, 22, 18, .62);
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.route-line {
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 15 9; opacity: .96;
+}
+.route-layer { transition: opacity .25s ease; }
+.route-dim { opacity: .32; }
+.route-off { opacity: .07; }
+.node-off { opacity: .22; }
+
+.node { cursor: pointer; outline: none; }
+.node .halo { fill: var(--accent); opacity: 0; pointer-events: none; }
+.node.is-active .halo { opacity: .28; animation: halo-pulse 1.6s ease-in-out infinite; }
+@keyframes halo-pulse { 0%, 100% { opacity: .16; } 50% { opacity: .34; } }
 .node circle.pin {
-  fill: var(--surface); stroke: var(--accent); stroke-width: 3;
+  fill: var(--surface); stroke: var(--accent); stroke-width: 4;
+  filter: drop-shadow(0 1px 3px rgba(28, 22, 18, .45));
 }
 .node text {
-  font-family: var(--font-sans); font-weight: 700; text-anchor: middle; dominant-baseline: central;
-  fill: var(--accent); pointer-events: none;
+  font-family: var(--font-sans); font-weight: 700; text-anchor: middle;
+  dominant-baseline: central; fill: var(--accent); pointer-events: none;
 }
-.node.place circle.pin { fill: var(--accent); stroke: var(--surface); }
-.node.place text { fill: var(--surface); }
+.node.place circle.pin { fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
+.node.place text.num { fill: var(--surface); }
+.node.is-active circle.pin { fill: var(--accent); stroke: var(--surface); stroke-width: 4; }
+.node.is-active text.num { fill: var(--surface) !important; }
+.node:focus-visible circle.pin { stroke: var(--ink); stroke-width: 5; }
+/* 起／終印章徽章 */
+.node .badge { stroke: var(--surface); stroke-width: 3; filter: drop-shadow(0 1px 3px rgba(28,22,18,.5)); }
+.node .badge-start { fill: #b3402e; }
+.node .badge-end { fill: #33302b; }
+.node text.badge-text { fill: #fdfaf3; font-family: var(--font-serif); }
+/* 地名標籤藥丸 */
+.node .lbl-bg {
+  fill: var(--surface); fill-opacity: .88;
+  stroke: var(--border-strong); stroke-opacity: .65; stroke-width: 1.2;
+  pointer-events: none;
+}
+.node.place .lbl-bg { fill-opacity: .72; }
 .node text.lbl {
-  font-size: 21px; font-weight: 600; fill: var(--ink);
-  paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round;
-  dominant-baseline: central;
+  font-weight: 600; fill: var(--ink); text-anchor: start;
 }
-.node.is-active circle.pin { fill: var(--accent); }
-.node.is-active text.num { fill: var(--surface); }
-.route-off { opacity: .12; }
-.node-off { opacity: .25; }
+.node.is-active text.lbl { font-weight: 700; }
+.node.is-active .lbl-bg { fill-opacity: .97; stroke: var(--accent); stroke-opacity: .9; }
 
-/* 路線控制與資訊卡 */
+/* 路線開關 */
 .route-controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; }
 .route-toggle {
   font: inherit; font-size: .88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
@@ -133,11 +190,80 @@ a { color: var(--accent); }
 .route-toggle[aria-pressed="false"] { opacity: .45; }
 .route-toggle .vol { font-family: var(--font-mono); font-size: .72rem; color: var(--ink-soft); }
 
-.info-card {
-  margin-top: 16px; background: var(--surface); border: 1px solid var(--border);
-  border-left: 4px solid var(--accent); border-radius: var(--radius-md);
-  box-shadow: var(--paper-shadow); padding: 16px 20px; min-height: 96px;
+/* 右側旅程欄 */
+.journey-rail {
+  position: sticky; top: 16px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); box-shadow: var(--paper-shadow);
+  padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  max-height: calc(100vh - 32px);
 }
+.journey-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.journey-head h3 { font-family: var(--font-serif); font-size: 1.15rem; margin: 0; }
+.journey-count { font-family: var(--font-mono); font-size: .78rem; color: var(--ink-soft); white-space: nowrap; }
+.journey-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.step-btn {
+  font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+  background: var(--accent-soft); color: var(--accent);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.step-btn:hover:not(:disabled) { background: var(--surface-hover); }
+.step-btn:disabled { opacity: .38; cursor: default; }
+.journey-progress { height: 5px; border-radius: 3px; background: var(--surface-alt); overflow: hidden; }
+.journey-progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+.journey-list { overflow-y: auto; min-height: 0; padding-right: 2px; }
+.journey-group + .journey-group { margin-top: 14px; }
+.journey-group-head {
+  font: inherit; width: 100%; text-align: left; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  background: none; border: none; border-bottom: 1px solid var(--border);
+  padding: 4px 2px 7px; color: var(--ink);
+}
+.journey-group-head .swatch { width: 22px; height: 6px; border-radius: 3px; flex: none; }
+.journey-group-head .gname { font-family: var(--font-serif); font-weight: 700; font-size: .95rem; }
+.journey-group-head .gvol { margin-left: auto; font-family: var(--font-mono); font-size: .72rem; color: var(--ink-soft); white-space: nowrap; }
+.journey-steps { list-style: none; margin: 6px 0 0; padding: 0; position: relative; }
+.journey-steps::before {
+  content: ""; position: absolute; left: 16px; top: 10px; bottom: 10px;
+  border-left: 2px dashed var(--border-strong); opacity: .55;
+}
+.step-row {
+  font: inherit; width: 100%; text-align: left; cursor: pointer; position: relative;
+  display: flex; align-items: center; gap: 10px;
+  background: none; border: 1px solid transparent; border-radius: var(--radius-md);
+  padding: 7px 10px 7px 4px; color: var(--ink);
+}
+.step-row:hover { background: var(--surface-hover); }
+.step-row.is-current {
+  background: var(--accent-soft); border-color: var(--border-strong);
+  box-shadow: var(--paper-shadow);
+}
+.step-num {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface); border: 2.5px solid var(--accent);
+  font-weight: 700; font-size: .85rem; position: relative; z-index: 1;
+}
+.step-row.is-current .step-num { background: var(--accent); color: var(--surface) !important; }
+.step-main { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.step-vol { font-family: var(--font-mono); font-size: .72rem; color: var(--ink-soft); }
+.step-name { font-family: var(--font-serif); font-weight: 700; font-size: 1rem; }
+.step-tags { margin-left: auto; display: inline-flex; gap: 4px; flex: none; }
+.tag {
+  display: inline-block; font-size: .72rem; font-weight: 700; line-height: 1.5;
+  padding: 0 7px; border-radius: 999px; color: #fdfaf3; vertical-align: 2px;
+}
+.tag-start { background: #b3402e; }
+.tag-end { background: #33302b; }
+
+/* 資訊卡（位於右欄，不遮擋地圖） */
+.info-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); border-radius: var(--radius-md);
+  box-shadow: var(--paper-shadow); padding: 14px 16px;
+}
+.journey-info { box-shadow: none; background: var(--surface-hover); }
 .info-card h3 { font-family: var(--font-serif); margin: 0 0 2px; font-size: 1.15rem; }
 .info-card .meta { font-size: .82rem; color: var(--ink-soft); font-family: var(--font-mono); }
 .info-card p { margin: 8px 0 0; color: var(--ink-muted); font-size: .94rem; }
@@ -153,6 +279,13 @@ a { color: var(--accent); }
 .place-list li:hover { background: var(--surface-hover); }
 .place-list li b { font-family: var(--font-serif); }
 .place-list li span { display: block; color: var(--ink-soft); font-size: .8rem; }
+
+@media (max-width: 920px) {
+  .map-layout { grid-template-columns: minmax(0, 1fr); }
+  .journey-rail { position: static; max-height: none; }
+  .journey-list { max-height: 340px; }
+  .map-hint { display: none; }
+}
 
 footer.site-foot { border-top: 1px solid var(--border); margin-top: 56px; }
 footer.site-foot .wrap { padding-top: 20px; padding-bottom: 28px; color: var(--ink-soft); font-size: .85rem; }
